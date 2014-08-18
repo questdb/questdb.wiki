@@ -1,3 +1,3 @@
-- Getting started
+- [Getting started] (/NFSdb/nfsdb/wiki/Getting-started-with-NFSdb-2.0)
 - Symbols
 - Factories
