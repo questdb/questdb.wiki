@@ -1,26 +1,20 @@
-Configuration has always been an Achilles heel of NFSdb, somewhat difficult to understand, may be cumbersome and ultimately a noticeable hindrance to getting started. We at NFSdb care as much about APIs as we do about performance so we had to address this sticky point.
+## Getting started with NFSdb 2.0
 
-# Getting started with NFSdb 2.0
+I wont patronise you with details of adding Maven dependency and cut straight to the chase by showing your how to write and read data.
 
-I wont patronise you with details of adding Maven dependency and cut straight to the chase.
-
-Create an instance of JournalFactory:
+Everything beings with _JournalFactory_. In its simplest form JournalFactory takes one parameter, which is path on disk where data is going to be written to. For example:
 
 ```java
 JournalFactory factory = new JournalFactory("/path")
 ```
 
-"/path" can be an empty directory to start with.
-
-Next have a Java object you'd like to write to disk, can be any POJO, really pick any.
-
-Next, create a writer instance:
-
+Next step, is to have _JournalWriter_, an instance of which would be strongly coupled with a data model Class:
 ```java
 JournalWriter<Price> writer = factory.writer(Price.class);
 ```
+_Price_ is a POJO, which would be part of your data model. This class is not under any contract.
 
-Next, write your POJO instance:
+And the last step is to use writer to do the writing:
 ```java
 writer.append(new Price());
 // more appends
