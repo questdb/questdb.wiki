@@ -5,7 +5,7 @@ Everything beings with _JournalFactory_. In its simplest form JournalFactory tak
 ```java
 JournalFactory factory = new JournalFactory("/path")
 ```
-### Writing
+## Writing
 
 For writing  we need to have _JournalWriter_, an instance of which would be strongly coupled with a data model Class:
 ```java
@@ -58,7 +58,7 @@ public class SimplestAppend {
 }
 ```
 
-### Reading
+## Reading
 
 To read data we can reuse JournalFactory instance by creating a reader:
 ```java
@@ -74,3 +74,27 @@ for(Price p: reader) {
 ```
 
 Journal instances are also not thread-safe. However, multiple journals can read same disk location concurrently.  In addition Journal can consistently read data that is being written. So there is no need to synchronise concurrent writer and readers. 
+
+This is fully functional reader example for your convenience:
+
+```java
+public class SimplestIterate {
+    public static void main(String[] args) throws JournalException {
+        try (JournalFactory factory = new JournalFactory(args[0])) {
+
+            try (Journal<Price> journal = factory.reader(Price.class)) {
+                long tZero = System.nanoTime();
+                int count = 0;
+
+                for (Price p : journal) {
+                    assert p != null;
+                    count++;
+                }
+
+                System.out.println("Read " + count + " objects in " +
+                        TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - tZero) + "ms.");
+            }
+        }
+    }
+}
+```
