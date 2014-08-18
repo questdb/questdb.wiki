@@ -1,5 +1,3 @@
-## Getting started with NFSdb 2.0
-
 I wont patronise you with details of adding Maven dependency and cut straight to the chase by showing your how to write and read data.
 
 Everything beings with _JournalFactory_. In its simplest form JournalFactory takes one parameter, which is path on disk where data is going to be written to. For example:
@@ -7,21 +5,26 @@ Everything beings with _JournalFactory_. In its simplest form JournalFactory tak
 ```java
 JournalFactory factory = new JournalFactory("/path")
 ```
+### Writing
 
-Next step, is to have _JournalWriter_, an instance of which would be strongly coupled with a data model Class:
+For writing  we need to have _JournalWriter_, an instance of which would be strongly coupled with a data model Class:
 ```java
 JournalWriter<Price> writer = factory.writer(Price.class);
 ```
 _Price_ is a POJO, which would be part of your data model. This class is not under any contract.
 
-And the last step is to use writer to do the writing:
+And this is how you can do the writing:
 ```java
 writer.append(new Price());
 // more appends
 writer.commit();
 ```
 
-Full version of this code may look something like:
+Writer instances are not thread safe. In multithreaded environment you have these options:
+- have an exclusive lock on writer instance so that only one thread can use instance at a time
+- have each thread use its own instance of writer, each of which would be writing to _different_ disk locations. Writing to the same disk location by multiple threads or processors is not possible.
+
+For your convenience, here is a fully functional code for writing:
 
 ```java
 public class SimplestAppend {
@@ -55,32 +58,19 @@ public class SimplestAppend {
 }
 ```
 
+### Reading
 
-An eagle-eyed reader may notice that this is an article about configuration and so far there wasn't any configuration! And they would be right!
-
-Above example would create unpartitioned, unindexed journal. When you examine "/path/com.myco.Price" directory, you would observe that Writer stored your instances in a file-per-attribute format with file names after names of Price attributes.
-
-## Partitioning
-
-If you would like to partition your data we would need to add some configuration. So lets get started:
-
+To read data we can reuse JournalFactory instance by creating a reader:
 ```java
-        JournalFactory factory = new JournalFactory(
-                new JournalConfigurationBuilder() {{
-                    $(Price.class)
-                            .partitionBy(PartitionType.DAY)
-                            .$ts("timestamp")
-                    ;
-                }}.build("/path")
+Journal<Price> reader = factory.reader(Price.class);
 ```
 
-JournalConfigurationBuilder() is to the rescue to create an instance of "/path" bound JournalConfiguration.
+_Journal_ instances are iterable and they can be used by "for" loop quite easily:
 
 ```java
-$ts("timestamp")
+for(Price p: reader) {
+   System.out.println(p);
+}
 ```
-tells configuration that your class Price has timestamp data
-```java
-partitionBy(PartitionType.DAY)
-```
-tells to partition your price by each DAY in this timestamp. In fact NFSdb can only physically partition timestamp column and none others. Each DAY of data would be written to separate directory, named after the date (2014-08-01, 2014-08-02 etc)
+
+Journal instances are also not thread-safe. However, multiple journals can read same disk location concurrently.  In addition Journal can consistently read data that is being written. So there is no need to synchronise concurrent writer and readers. 
