@@ -19,7 +19,8 @@ This iterator reuses same instance of Quote, so be aware that you have to deep-c
 
 In cases there loop body takes significant time there could be a place for a concurrent producer-consumer interaction, where Journal is the producer and loop body is the consumer. ConcurrentIterator is there to help with this scenario:
 ```java
-try (ConcurrentIterator<Quote> iterator = journal.concurrentIterator().buffer(1024 * 64)) {
+try (ConcurrentIterator<Quote> iterator 
+                  = journal.concurrentIterator().buffer(1024 * 64)) {
     for (Quote q : iterator) {
         assert q != null;
         count++;
