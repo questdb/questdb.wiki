@@ -28,4 +28,4 @@ try (ConcurrentIterator<Quote> iterator
 }
 ```
 
-ConcurrentIterator starts on background thread and feeds data via a buffer() and due to that Thread ConcurrentIterator must be closed after loop exits. Please always test if ConcurrentIterator suits your task better than any other.
+_ConcurrentIterator_ starts on background thread and feeds data via a buffer() and due to that Thread ConcurrentIterator must be closed after loop exits. Starting up, tearing down and handing data over to thread is not free. Please always test if ConcurrentIterator suits your task better than any other.
