@@ -1,4 +1,4 @@
-As you probably know there is more than one way to skin a cat. In case of NFSdb, the simplest is to iterate a journal:
+As you probably know there is more than one way to skin a cat. In case of NFSdb, the simplest is to read data is to iterate a journal:
 
 ```java
 Journal<Quote> journal = factory.reader(Quote.class);
