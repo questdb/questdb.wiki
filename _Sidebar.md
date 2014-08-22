@@ -1,5 +1,5 @@
 - [Home] (/NFSdb/nfsdb/wiki/)
 - [Getting started] (/NFSdb/nfsdb/wiki/Getting-started)
 - Reading data
- * Sequential reads
+ * [Sequential reads] (/NFSdb/nfsdb/wiki/Sequential-Reads)
  * Queries
