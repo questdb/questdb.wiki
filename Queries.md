@@ -1,10 +1,10 @@
 ## Contents
 
 <a name="top"></a>
-- [Query by interval](#by_interval)
-- [Query by symbol](#by_symbol)
+- [Query by interval](#-query-by-interval)
+- [Query by symbol](#-query-by-symbol)
 
-##<a name="by_interval"></a> Query by interval
+## Query by interval
 
 Before quering by interval the data must have a nominated timestamp column. Type of timestamp column must be _long_ and unit of measure _millisecond_ :
 
@@ -57,6 +57,6 @@ Jump to [fully working example] (https://github.com/NFSdb/nfsdb/blob/master/nfsd
 
 [To top](#top)
 
-## <a name="by_symbol"></a> Query by symbol
+## Query by symbol
 
 This section assumes that you know what [symbol]() is. 
