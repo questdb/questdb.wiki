@@ -25,17 +25,21 @@ public class Quote {
 Make _JournalFactory_ aware the timestamp:
 
 ```java
-JournalFactory factory = new JournalFactory(new JournalConfigurationBuilder() {{
+JournalFactory factory = new JournalFactory(
+    new JournalConfigurationBuilder() {{
             $(Quote.class).$ts("timestamp");
-}}.build(journalLocation));
+    }}.build(journalLocation)
+);
 ```
 
 If your timestamp field has name "timestamp" you can use shorter version:
 
 ```java
-JournalFactory factory = new JournalFactory(new JournalConfigurationBuilder() {{
+JournalFactory factory = new JournalFactory(
+    new JournalConfigurationBuilder() {{
             $(Quote.class).$ts();
-}}.build(journalLocation));
+    }}.build(journalLocation)
+);
 ```
 
 After this is setup, read data by iterating over an interval using this semantic:
