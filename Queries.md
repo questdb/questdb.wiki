@@ -1,8 +1,8 @@
 ## Contents
 
 <a name="top"></a>
-- [Query by interval](#-query-by-interval)
-- [Query by symbol](#-query-by-symbol)
+- [Query by interval](#query-by-interval)
+- [Query by symbol](#query-by-symbol)
 
 ## Query by interval
 
