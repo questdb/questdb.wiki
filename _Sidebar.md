@@ -3,3 +3,4 @@
 - Reading data
  * [Sequential reads] (/NFSdb/nfsdb/wiki/Sequential-Reads)
  * Queries
+ * [Replay] (/NFSdb/nfsdb/wiki/Replay)
