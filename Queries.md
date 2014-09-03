@@ -57,7 +57,7 @@ for (Quote q : journal.query().all().iterator(Dates.interval(lo, hi))) {
 }
 ```
 
-Jump to [fully working example] (https://github.com/NFSdb/nfsdb/blob/master/nfsdb-samples/src/main/java/org/nfsdb/examples/iterate/IntervalExample.java)
+Jump to [fully working example] (https://github.com/NFSdb/nfsdb/blob/master/nfsdb-examples/src/main/java/org/nfsdb/examples/iterate/IntervalExample.java)
 
 [To top](#top)
 
