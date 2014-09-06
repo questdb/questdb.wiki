@@ -133,3 +133,11 @@ JournalClient client = new JournalClient(new ClientConfig() {{
     }
 }}, factory);
 ```
+
+## Performance confideration
+
+Traffic encryption has a performance penalty in terms of CPU usage and network traffic increase. In our tests we found SSL to be about 10 times slower compared to unencrypted replication, peaking at about 30MB/s. 
+
+## SSL example
+
+We have a fully working example of [replication over SSL] (https://github.com/NFSdb/nfsdb/tree/master/nfsdb-examples/src/main/java/org/nfsdb/examples/network/ssl) in our git repository.
