@@ -4,3 +4,72 @@ This is a schematic representation of NFSdb replication topology:
 
 
 ![NFSdb replication topology](http://github.nfsdb.org/wiki/images/replication.png)
+
+## JournalWriter
+
+Writer instances are created as usual, they are unaware that replication is taking place. Application code that interacts with these writers also replication-unaware.
+
+## JournalServer
+
+Server component with default configuration can be created as follows:
+
+```java
+JournalServer server = new JournalServer(factory);
+server.publish(writer1);
+server.publish(writer2);
+server.publish(writerN);
+server.start();
+```
+
+This starts a TCP listener on port 7075 on all network interfaces as well as multicast listener on 230.100.12.1:4446. Multicast allows `JournalClient` instances find out server IP address automatically.
+
+`JournalServer` can be customised by supplying `ServerConfig` instance:
+
+```java
+JournalServer server = new JournalServer(
+        new ServerConfig() {{
+            // you can bind server to specific NIC, if your hardware has
+            // multiple network cards
+            setHostname("localhost");
+            // or
+            //setIfName("lo");
+            setPort(7075);
+            setMulticastAddress("230.100.12.1");
+            setMulticastPort(4446);
+        }}
+        , factory);
+```
+
+`JournalServer` publishes its writers serially. This works for journals that are updated at low rate, such as reference data. If you want to replicate time series with high volume of updates you may want to consider creating multiple instances of `JournalServer`. Naturally these instances must be listening on different ports and possibly even NICs.
+
+It is worth knowing that if you have sufficiently high volue of data a single instance of `JournalServer` can saturate your network interface. We have seen `JournalServer` replicating at over 300MB/s on loopback interface. So it is not always worth to have multiple servers on same NIC.
+
+## JournalClient
+
+Simple `JournalClient` can be created as follows:
+
+```java
+final JournalClient client = new JournalClient(factory);
+client.subscribe(Price.class, null, "price-copy");
+client.subscribe(Quote.class, null, "quote-copy");
+client.start();
+```
+
+In this example `JournalClient` _discovers_ server instance using default multicast address and port. As it is the case with `JournalServer`, `JournalClient` can also be customised with `ClientConfig` instance:
+
+```java
+final JournalClient client = new JournalClient(
+        new ClientConfig() {{
+            setHostname("localhost");
+            setPort(7075);
+            // Nagle's algorithm on/off (http://en.wikipedia.org/wiki/Nagle's_algorithm)
+            setTcpNoDelay(true);
+        }}
+        , factory
+);
+```
+
+As you can tell both `JournalServer` and `JournalClient` can be configured manually, in case multicast does not work on your network or manual configuration is more appropriate.
+
+`JournalClient` can subscribe to _any_ of journals published by `JournalServer`. It does not have to subscribe to _all_ journals.
+
