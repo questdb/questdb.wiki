@@ -5,8 +5,8 @@
  * Queries
  * [Replay] (/NFSdb/nfsdb/wiki/Replay)
 - Replication
- * Overview
- * JournalServer
+ * [Overview] (/NFSdb/nfsdb/wiki/Replication)
+ * [JournalServer] (/NFSdb/nfsdb/wiki/Replication#JournalServer)
  * JournalClient
  * Incremental replication
  * Reading on client
