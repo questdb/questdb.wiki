@@ -62,7 +62,8 @@ final JournalClient client = new JournalClient(
         new ClientConfig() {{
             setHostname("localhost");
             setPort(7075);
-            // Nagle's algorithm on/off (http://en.wikipedia.org/wiki/Nagle's_algorithm)
+            // Nagle's algorithm on/off
+            // see (http://en.wikipedia.org/wiki/Nagle's_algorithm)
             setTcpNoDelay(true);
         }}
         , factory
@@ -71,5 +72,35 @@ final JournalClient client = new JournalClient(
 
 As you can tell both `JournalServer` and `JournalClient` can be configured manually, in case multicast does not work on your network or manual configuration is more appropriate.
 
-`JournalClient` can subscribe to _any_ of journals published by `JournalServer`. It does not have to subscribe to _all_ journals.
+`JournalClient` can subscribe to _any_ of journals published by `JournalServer`. It does not have to subscribe to _all_ journals. Subscriptions must match with published journals, for example for  `JournalServer` publishing these journals:
+
+```java
+JournalWriter<Price> writer1 = factory.writer(Price.class);
+JournalWriter<Price> writer2 = factory.writer(Price.class, "hotspot-price");
+server.publish(writer1);
+server.publish(writer2);
+```
+
+subscription semantics would be as follows:
+```java
+// null here matches default location of writer1 and "price-copy" is location local to client
+client.subscribe(Price.class, null, "price-copy");
+// "hotspot-price" location matches that of writer2
+client.subscribe(Price.class, "hotspot-price", "hotspot-price-copy");
+```
+
+## Incremental replication
+
+To achieve good performance `JournalClient` consumes data incrementally as a difference between its current state and state of server copy. This makes it possible for client to go offline while server is publishing and upon next start automatically download the diff.
+
+To download fresh server copy you can delete local copy and restart client.
+
+## Reading data on client
+
+To read data produced by `JournalClient` it is enough to open readers on appropriate locations. Following previous example you can open these readers:
+
+```java
+Journal<Price> reader1 = factory.reader(Price.class, "price-copy");
+Journal<Price> reader2 = factory.reader(Price.class, "hotspot-price-copy");
+```
 
