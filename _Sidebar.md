@@ -8,6 +8,7 @@
  * [Overview] (/NFSdb/nfsdb/wiki/Replication)
  * [JournalServer] (/NFSdb/nfsdb/wiki/Replication#journalserver)
  * [JournalClient] (/NFSdb/nfsdb/wiki/Replication#journalclient)
- * Incremental replication
- * Reading on client
- * Replication example
+ * [Incremental replication] (/NFSdb/nfsdb/wiki/Replication#incremental-replication)
+ * [Reading data on client] (/NFSdb/nfsdb/wiki/Replication#reading-data-on-client)
+ * [Replication example] (/NFSdb/nfsdb/wiki/Replication#example)
+
