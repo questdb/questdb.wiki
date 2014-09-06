@@ -75,15 +75,16 @@ As you can tell both `JournalServer` and `JournalClient` can be configured manua
 `JournalClient` can subscribe to _any_ of journals published by `JournalServer`. It does not have to subscribe to _all_ journals. Subscriptions must match with published journals, for example for  `JournalServer` publishing these journals:
 
 ```java
-JournalWriter<Price> writer1 = factory.writer(Price.class);
-JournalWriter<Price> writer2 = factory.writer(Price.class, "hotspot-price");
-server.publish(writer1);
-server.publish(writer2);
+JournalWriter<Price> w1 = factory.writer(Price.class);
+JournalWriter<Price> w2 = factory.writer(Price.class, "hotspot-price");
+server.publish(w1);
+server.publish(w2);
 ```
 
 subscription semantics would be as follows:
 ```java
-// null here matches default location of writer1 and "price-copy" is location local to client
+// null here matches default location of writer1 and 
+// "price-copy" is location local to client
 client.subscribe(Price.class, null, "price-copy");
 // "hotspot-price" location matches that of writer2
 client.subscribe(Price.class, "hotspot-price", "hotspot-price-copy");
@@ -97,10 +98,15 @@ To download fresh server copy you can delete local copy and restart client.
 
 ## Reading data on client
 
-To read data produced by `JournalClient` it is enough to open readers on appropriate locations. Following previous example you can open these readers:
+To read data produced by `JournalClient` it is enough to open readers on appropriate locations. Following previous example you can open readers:
 
 ```java
-Journal<Price> reader1 = factory.reader(Price.class, "price-copy");
-Journal<Price> reader2 = factory.reader(Price.class, "hotspot-price-copy");
+Journal<Price> r1 = factory.reader(Price.class, "price-copy");
+Journal<Price> r2 = factory.reader(Price.class, "hotspot-price-copy");
 ```
 
+Reader would take (zero-copy) snapshot of underlying journal, view of which can be updated in one of following ways:
+
+- open a new reader; this is by far the slowest way of updating snapshot
+- `Journal.refresh()`, which returns `true` if journal snapshot has been updated and `false` is there are no updates. Once `refresh()` returns `true` application can start querying for new data right away.
+- `Journal.increment()`, which returns iterator over data increment only. If there was no updates the iterator will be empty.
