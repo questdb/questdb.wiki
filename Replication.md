@@ -1,7 +1,8 @@
+## Overview
+
 NFSdb can maintain hot copies of journals over network. These copies are immediately available for read operations without any failover steps required.
 
 This is a schematic representation of NFSdb replication topology:
-
 
 ![NFSdb replication topology](http://github.nfsdb.org/wiki/images/replication.png)
 
@@ -110,3 +111,7 @@ Reader would take (zero-copy) snapshot of underlying journal, view of which can 
 - open a new reader; this is by far the slowest way of updating snapshot
 - `Journal.refresh()`, which returns `true` if journal snapshot has been updated and `false` is there are no updates. Once `refresh()` returns `true` application can start querying for new data right away.
 - `Journal.increment()`, which returns iterator over data increment only. If there was no updates the iterator will be empty.
+
+## Example
+
+There is a working [replication example](https://github.com/NFSdb/nfsdb/tree/master/nfsdb-examples/src/main/java/org/nfsdb/examples/network/plain) in our repository, check it out.
