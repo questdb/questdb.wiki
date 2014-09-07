@@ -1,6 +1,6 @@
 ## Overview
 
-Most of NFSdb classes, most notably `Journal` and `JournalWriter`. This does mean that only one thread can write journal at a time. To achieve concurrent writes application must either:
+Most of NFSdb classes, most notably `Journal` and `JournalWriter`, are _single-threaded_. This does mean that only one thread can write journal at a time. To achieve concurrent writes application must either:
 
 - use a lock to ensure single threaded access to journal writer
 - use a queue or disruptor ring buffer to publish objects and a separate thread to consume the queue and write objects out
