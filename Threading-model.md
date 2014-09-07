@@ -18,7 +18,10 @@ Journal<Price> reader2 = factory.reader(Price.class);
 It is also possible to pool readers using `JournalPool` that can be created as follows:
 
 ```java
-JournalPool pool = new JournalPool(new JournalConfigurationBuilder().build("/path"), 10);
+JournalPool pool = new JournalPool(
+    new JournalConfigurationBuilder().build("/path")
+    , 10
+);
 ```
 
 `pool` instance is thread-safe and can be used like this by each thread:
