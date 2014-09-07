@@ -27,3 +27,5 @@ for (Quote q : replay) {
 - `1f` is replay speed multiplier.
 - `Clock` is a mechanism to provide unit of measure for time. There are two implementations `MilliClock` and `NanoClock` or you can write your own.
 - `TimeSource` sources `long` timestamp from iterator objects. The unit of measure of timestamps must match the unit of measure of the `Clock`
+
+Replay iterator `next()` method will be pausing according to time intervals between elements in the source `Journal`. The pause is in fact busy-wait to achieve precision. Test rig should take this into account by having an available CPU core.
