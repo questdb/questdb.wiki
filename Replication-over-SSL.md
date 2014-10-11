@@ -134,7 +134,7 @@ JournalClient client = new JournalClient(new ClientConfig() {{
 }}, factory);
 ```
 
-## Performance confideration
+## Performance consideration
 
 Traffic encryption has a performance penalty in terms of CPU usage and network traffic increase. In our tests we found SSL to be about 10 times slower compared to unencrypted replication, peaking at about 30MB/s. 
 
