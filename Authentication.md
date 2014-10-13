@@ -116,3 +116,36 @@ JournalServer server = new JournalServer(
 
 `KrbAuthrozer` - does authentication/authorization on username, which is derived from `service token` by KrbAuthenticator. If token is invalid, `KrbAuthorizer` will not be called and client authentication will fail automatically.
 
+To support Kerberos authentication on client you can employ either `KrbCredentialProvider` or `SSOCredentialProvider`. The former generates `service token` for fixed user and the latter for currently logged in user, which works only on Windows.
+
+`KrbCredentialProvider` example:
+
+```java
+JournalFactory factory = new JournalFactory(args[0]);
+final JournalClient client = new JournalClient(
+    factory
+    , new KrbCredentialProvider(
+        "/path/to/krb5.conf"
+        , "principal"
+        , "/path/to/keytab"
+        , "HOST/service"
+    )
+);
+```
+
+`/path/to/krb5.conf` - same as for server, coordinates of KDC
+`principal` - is the username client authenticates with `JournalServer`
+`/path/to/keytab` - encrypted password for `principal`
+`HOST/service` - service has to to match that of `JournalServer`. Client `principal` doesn't have to be associated with `service name` like server principal does.
+
+`SSOCredentialProvider` example:
+
+```java
+JournalFactory factory = new JournalFactory(args[0]);
+final JournalClient client = new JournalClient(
+    factory
+    , new SSOCredentialProvider("HOST/service")
+);
+```
+
+Because `SSOCredentialProvider` relies heavily on Windows to have authenticated current user, the only argument it needs is `service name`, which must match that of `JournalServer`
