@@ -81,3 +81,38 @@ final JournalClient client = new JournalClient(factory, new CredentialProvider()
     }
 });
 ```
+
+## Kerberos authentication
+
+Kerberos authentication is in reality a shared key auth, where `kerberos token` or otherwise known as `service token` is the shared key.
+
+To enable kerberos auth on server you can use `KrbAuthenticator`, which job it is to translate `service token` to `username` your application can actually use.
+
+```java
+JournalFactory factory = new JournalFactory(location);
+JournalServer server = new JournalServer(
+    factory
+    , new KrbAuthenticator(
+        "/path/to/krb5.conf"
+        , "principal"
+        , "/path/to/keytab"
+        , "HOST/service"
+        , new KrbAuthorizer() {
+            boolean isAuthorized(String principal, List<JournalKey> requestedKeys) throws Exception {
+                return "johndoe".equals(principal);
+            }
+        }
+    )
+);
+```
+
+`/path/to/krb5.conf` - configuration file describing location of your KDC (Kerberos Domain Controller, which is your Active Directory server in most cases). There are plenty of examples of this file on the internet.
+
+`principal` - is username that is used to validate `service tokens`. Typically this is a dedicated Windows account used by your server.
+
+`/path/to/keytab` - this is encrypted "password" for the `principal` above.
+
+`HOST/service` - is the service name, otherwise known as SPN token that is associated with your server AND `principal`. The association has to be done on KDC, which on Windows is running `setspn -A HOST/service principal` as domain administrator.
+
+`KrbAuthrozer` - does authentication/authorization on username, which is derived from `service token` by KrbAuthenticator. If token is invalid, `KrbAuthorizer` will not be called and client authentication will fail automatically.
+
