@@ -114,7 +114,7 @@ JournalServer server = new JournalServer(
 
 `HOST/service` - is the service name, otherwise known as SPN token that is associated with your server AND `principal`. The association has to be done on KDC, which on Windows is running `setspn -A HOST/service principal` as domain administrator.
 
-`KrbAuthrozer` - does authentication/authorization on username, which is derived from `service token` by KrbAuthenticator. If token is invalid, `KrbAuthorizer` will not be called and client authentication will fail automatically.
+`KrbAuthorizer` - does authentication/authorization on username, which is derived from `service token` by KrbAuthenticator. If token is invalid, `KrbAuthorizer` will not be called and client authentication will fail automatically.
 
 To support Kerberos authentication on client you can employ either `KrbCredentialProvider` or `SSOCredentialProvider`. The former generates `service token` for fixed user and the latter for currently logged in user, which works only on Windows.
 
