@@ -13,3 +13,4 @@
  * [Reading data on client] (/NFSdb/nfsdb/wiki/Replication#reading-data-on-client)
  * [Replication example] (/NFSdb/nfsdb/wiki/Replication#example)
  * [SSL encryption] (/NFSdb/nfsdb/wiki/Replication-over-SSL)
+ * [Authentication] (/NFSdb/nfsdb/wiki/Authentication)
