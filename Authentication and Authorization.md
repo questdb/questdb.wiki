@@ -1,4 +1,3 @@
-
 Types of authentication supported by NFSdb are:
 
 * Client Certificate authentication
@@ -49,8 +48,36 @@ JournalClient client = new JournalClient(new ClientConfig() {{
 }}, factory);
 ```
 
-Client and Server KeyStores and TrustStores have to be configured to support authentication procedure:
+Client and Server KeyStores and TrustStores have to be configured to support this authentication procedure:
 
 * JournalServer challenges JournalClient for Cert
 * JournalClient sends Cert from its KeyStore
 * JournalServer validates Cert via its TrustStore
+
+## Shared secret authentication
+
+Shared secret is a piece of data known only to client and server. This can be username/password, passphrase or array of bytes.
+
+Validation of shared secret on server is done via `Authorizer`:
+
+```java
+JournalFactory factory = new JournalFactory(location);
+JournalServer server = new JournalServer(factory, new Authorizer() {
+    @Override
+    public boolean isAuthorized(byte[] token, List<JournalKey> requestedKeys) throws Exception {
+        return "MY SECRET".equals(new String(token, "UTF8"));
+    }
+});
+```
+
+and via `CredentialProvider` on client:
+
+```java
+JournalFactory factory = new JournalFactory(args[0]);
+final JournalClient client = new JournalClient(factory, new CredentialProvider() {
+    @Override
+    public byte[] createToken() throws Exception {
+        return "MY SECRET".getBytes("UTF8");
+    }
+});
+```
