@@ -14,3 +14,4 @@
  * [Replication example] (/NFSdb/nfsdb/wiki/Replication#example)
  * [SSL encryption] (/NFSdb/nfsdb/wiki/Replication-over-SSL)
  * [Authentication] (/NFSdb/nfsdb/wiki/Authentication)
+ * [Auto-reconnect] (/NFSdb/nfsdb/wiki/Automatic-reconnect)
