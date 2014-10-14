@@ -1,6 +1,3 @@
-
-## Auto-reconnect configuration
-
 `JournalClient` maintains constant heartbeat with `JournalServer`, which makes is possible to have `JournalClient` to reconnect automatically in case connection to server is lost for any reason. Reconnects are disabled by default, which means `JournalClient` will shut down in case of error.
 
 To leverage reconnect behaviour application can use `ReconnectPolicy`
