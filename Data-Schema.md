@@ -15,9 +15,11 @@ Most of the time however there is one or many reasons where you may _want_ to de
 Build just enough configuration to partition your data on timestamp column:
 
 ```java
-JournalFactory factory = new JournalFactory(new JournalConfigurationBuilder() {{
-    $(MyClass.class).partitionBy(PartitionType.MONTH);
-}}.build("/some/location"));
+JournalFactory factory = new JournalFactory(
+    new JournalConfigurationBuilder() {{
+       $(MyClass.class).partitionBy(PartitionType.MONTH);
+    }}
+    .build("/some/location"));
 ```
 
 And have data stored in sub-directories under journal dir. Sub-directory names depend on partition type:
@@ -38,7 +40,9 @@ Another time you want explicit configuration if some of String are heavily repea
 When you declare such string a _symbol_ NFSdb will [intern](http://en.wikipedia.org/wiki/String_interning) them storing only integer value against records. Doing this can yeild siginficant space/time savings.
 
 ```java
-JournalFactory factory = new JournalFactory(new JournalConfigurationBuilder() {{
-    $(MyClass.class).$sym("name");
-}}.build("/some/location"));
+JournalFactory factory = new JournalFactory(
+    new JournalConfigurationBuilder() {{
+        $(MyClass.class).$sym("name");
+    }}
+    .build("/some/location"));
 ```
