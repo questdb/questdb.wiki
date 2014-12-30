@@ -1,6 +1,7 @@
 - [Home] (/NFSdb/nfsdb/wiki/)
 - [Getting started] (/NFSdb/nfsdb/wiki/Getting-started)
 - [Threading model] (/NFSdb/nfsdb/wiki/Threading-model)
+- Writing data
 - Reading data
  * [Sequential reads] (/NFSdb/nfsdb/wiki/Sequential-Reads)
  * Queries
