@@ -35,9 +35,9 @@ Partition directories are self sufficient and can be moved around disk using you
 
 ### Symbols
 
-Another time you want explicit configuration if some of String are heavily repeated. Good example of repeated string is tick data on a stock symbol. Net result is a lot of records with same string value.
+Another time you want explicit configuration if some of Strings are heavily repeated. An example of repeated string values is tick data on a stock symbol where same stock symbol can change price several times per second.
 
-When you declare such string a _symbol_ NFSdb will [intern](http://en.wikipedia.org/wiki/String_interning) them storing only integer value against records. Doing this can yeild siginficant space/time savings.
+When you declare column a _symbol_ NFSdb will [intern](http://en.wikipedia.org/wiki/String_interning) string values storing only an integer against reliant records records. Doing this can yeild siginficant space/time savings.
 
 ```java
 JournalFactory factory = new JournalFactory(
@@ -57,4 +57,8 @@ JournalFactory factory = new JournalFactory(
     .build("/some/location"));
 ```
 
-`valueCountHint` is optional here and it has no functional impact. That being said good guesses are rewarded with great performance and bad guesses are penalised. You don't have to be accurate here, it is better to over-estimate than under-estimate.
+`valueCountHint` is optional here and it has no functional impact. That being said good guesses are rewarded with great performance.
+
+### Storage size
+
+NFSdb maps journal pages into system memory. Choosing correct page size is very important for overall system performance. Ideally entire data file should be mapped in memory as single page. 
