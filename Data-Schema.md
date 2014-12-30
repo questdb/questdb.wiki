@@ -46,3 +46,15 @@ JournalFactory factory = new JournalFactory(
     }}
     .build("/some/location"));
 ```
+
+To participate in queries symbols can be indexed. As with any database indexes will have impact on speed of append operations, but as luck would have it NFSdb index append is fast, so performance impact is not huge.
+
+```java
+JournalFactory factory = new JournalFactory(
+    new JournalConfigurationBuilder() {{
+        $(MyClass.class).$sym("name").index().valueCountHint(100);
+    }}
+    .build("/some/location"));
+```
+
+`valueCountHint` is optional here and it has no functional impact. That being said good guesses are rewarded with great performance and bad guesses are penalised. You don't have to be accurate here, it is better to over-estimate than under-estimate.
