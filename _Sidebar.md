@@ -1,7 +1,7 @@
 - [Home] (/NFSdb/nfsdb/wiki/)
 - [Getting started] (/NFSdb/nfsdb/wiki/Getting-started)
 - [Threading model] (/NFSdb/nfsdb/wiki/Threading-model)
-- [Data Schema]
+- [Data Schema] (/NFSdb/nfsdb/wiki/Data-Schema)
 - [Writing data]
 - Reading data
  * [Sequential reads] (/NFSdb/nfsdb/wiki/Sequential-Reads)
