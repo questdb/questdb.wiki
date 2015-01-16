@@ -61,4 +61,8 @@ JournalFactory factory = new JournalFactory(
 
 ### Storage size
 
-NFSdb maps journal pages into system memory. Choosing correct page size is very important for overall system performance. Ideally entire data file should be mapped in memory as single page. 
+NFSdb maps journal pages into system memory via memory mapped files. It is important to select correct buffer size so that IO operations are not too granular. To help NFSdb work out buffer size there is _record_count_hint_ that can be specified for journal, which is an estimated number of records in journal or partition, if journal is partitioned. Value of this parameter will be used to calculate buffer sizes for individual columns and is usually rounded to nearest power of two.
+
+If the value of _record_count_hint_ is set too low NFSdb could end up using CPU time to manage large number of small buffers, which will cause both read and write performance to drop. 
+
+Specifying larger _record_count_hint_ will overallocate disk space, which isn't a big problem on OS that support sparse files. There actual disk utilisation by journal is determined by how much data is physically written to it.
