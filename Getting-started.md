@@ -1,6 +1,6 @@
 I wont patronise you with details of adding Maven dependency and cut straight to the chase by showing your how to write and read data.
 
-Everything beings with _JournalFactory_. In its simplest form JournalFactory takes one parameter, which is path on disk where data is going to be written to. For example:
+Everything begins with _JournalFactory_. In its simplest form JournalFactory takes one parameter, which is path on disk where data is going to be written to. For example:
 
 ```java
 JournalFactory factory = new JournalFactory("/path")
