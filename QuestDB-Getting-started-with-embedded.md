@@ -1,8 +1,4 @@
-# Getting started
-
-There are two options available: QuestDB embedded or standalone.
-
-## QuestDB embedded
+# Getting started with QuestDB embedded
 
 Maven dependency
 
