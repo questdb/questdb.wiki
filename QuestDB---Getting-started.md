@@ -81,7 +81,7 @@ try (RecordSource rs = compiler.compile(factory, "customers")) {
     }
 }
 ```
-QuestDB here uses shorthand `customers` instead of `select * from customers`. You can try other queries:
+QuestDB here uses shorthand `customers` instead of `select * from customers`. You can try other queries, such as
 ```sql
 select name from customers
 ```
@@ -89,3 +89,5 @@ or to match name with regex
 ```sql
 customers where name ~ 'X'
 ```
+and so on.
+
