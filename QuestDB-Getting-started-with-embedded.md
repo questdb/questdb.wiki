@@ -87,3 +87,4 @@ customers where name ~ 'X'
 ```
 and so on.
 
+[Source code of full example](https://github.com/bluestreak01/questdb/blob/master/examples/src/main/java/org/questdb/examples/query/GenericAppend.java)
