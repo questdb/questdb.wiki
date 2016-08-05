@@ -1,3 +1,5 @@
+# Introduction
+
 QuestDB is a time series database written entirely in Java. It stores data in columns on disk as memory mapped files. Single data object is called "journal". We use this term to describe table of data in chronological order. QuestDB can have unlimited number of journals and each journal can have unlimited amount of data.
 
 Journals are directories on disk. Journals can be optionally partitioned by time, in which case they will have sub-directories, one for each time interval. Journals are accessed using single writer/ multiple reader model. Data in journals is appended to and never overwritten.
