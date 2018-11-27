@@ -5,4 +5,5 @@ This is my notes based on subjects I find myself coming back to either for my ow
 ### Table of contents
 
 - [Memory model and type system](Memory-model-and-type-system)
-- [Writing data](Memory-model-and-type-system)
+- [Writing data](Writing-data)
+- [DDL Queries](Writing-data)
