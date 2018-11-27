@@ -1,3 +1,3 @@
 Table of contents
 
-[a relative link](relative-model-and-type-system)
+1. [Memory model and type system](Memory-model-and-type-system)
