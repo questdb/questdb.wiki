@@ -1,1 +1,1 @@
-Please visit out [documentation page](https://www.questdb.io/docs/documentation)
+Please visit out [documentation page](https://www.questdb.io/docs/docstructure)
